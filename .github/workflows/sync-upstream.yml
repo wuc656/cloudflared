@@ -45,6 +45,13 @@ jobs:
             echo "updated=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Keep upstream workflows disabled
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow disable 199260175 || true
+          gh workflow disable 199260177 || true
+
       - name: Trigger Win7 MSI Release on new upstream tag
         if: steps.sync.outputs.latest_tag != ''
         env:
