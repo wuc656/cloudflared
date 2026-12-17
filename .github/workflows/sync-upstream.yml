@@ -33,7 +33,7 @@ jobs:
 
           BEFORE=$(git rev-parse HEAD)
           if ! git merge upstream/master --allow-unrelated-histories --no-edit; then
-            git rm -f .github/workflows/check.yaml .github/workflows/semgrep.yml 2>/dev/null || true
+            git rm -f --ignore-unmatch .github/workflows/check.yaml .github/workflows/semgrep.yml
             git commit --no-edit
           fi
           AFTER=$(git rev-parse HEAD)
