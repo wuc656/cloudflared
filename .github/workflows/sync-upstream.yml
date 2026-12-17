@@ -32,7 +32,10 @@ jobs:
           git push origin --tags || true
 
           BEFORE=$(git rev-parse HEAD)
-          git merge upstream/master --allow-unrelated-histories --no-edit
+          if ! git merge upstream/master --allow-unrelated-histories --no-edit; then
+            git rm -f .github/workflows/check.yaml .github/workflows/semgrep.yml 2>/dev/null || true
+            git commit --no-edit
+          fi
           AFTER=$(git rev-parse HEAD)
 
           LATEST_TAG=$(git tag -l --sort=-v:refname | grep -E '^[0-9]{4}\.[0-9]+\.[0-9]+$' | head -n 1 || echo "")
